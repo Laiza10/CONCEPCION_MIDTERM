@@ -1,0 +1,10 @@
+{% extends 'main/base.html' %}
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h1>Welcome to the Concepcion Project</h1>
+    <p>Explore blogs, learn new ideas, and share your own thoughts.</p>
+    <a href="{% url 'post-list' %}" class="btn">Visit Post</a>  <!-- ✅ fix here -->
+</section>
+{% endblock %}

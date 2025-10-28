@@ -1,0 +1,24 @@
+{% extends 'main/base.html' %}
+{% block title %}All Blog Posts{% endblock %}
+{% block content %}
+<section class="blog-list">
+    <div class="blog-header">
+        <h1>Blog Posts</h1>
+        <a href="{% url 'post-create' %}" class="btn">+ Create New Post</a>
+    </div>
+
+    <ul>
+        {% for post in posts %}
+        <li>
+            <h2><a href="{% url 'post-detail' post.pk %}">{{ post.title }}</a></h2>
+            <p class="meta">By {{ post.author }} | {{ post.created_at|date:"M d, Y" }}</p>
+            <p class="excerpt">{{ post.body|truncatewords:25 }}</p>
+            <a href="{% url 'post-update' post.pk %}" class="btn">Edit</a>
+            <a href="{% url 'post-delete' post.pk %}" class="btn-secondary">Delete</a>
+        </li>
+        {% empty %}
+        <li><p>No posts available.</p></li>
+        {% endfor %}
+    </ul>
+</section>
+{% endblock %}

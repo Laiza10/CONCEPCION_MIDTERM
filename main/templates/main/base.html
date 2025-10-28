@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Concepcion Project{% endblock %}</title>
+
+    <!-- Favicon -->
+    <link rel="icon" href="{% static 'main/images/logo.ico' %}" type="image/x-icon">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{% static 'main/css/styles.css' %}">
+
+    <!-- JS -->
+    <script src="{% static 'main/js/script.js' %}" defer></script>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo-container">
+            <img src="{% static 'main/images/logo.ico' %}" alt="Logo" class="logo-img">
+            <span class="logo-text">Concepcion<span class="dot">.</span></span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li><a href="{% url 'about' %}">About</a></li>
+            <li><a href="{% url 'post-list' %}">Posts</a></li>
+        </ul>
+    </nav>
+
+    <!-- Page Content -->
+    <main class="content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2025 <strong>Concepcion Project</strong>. All rights reserved.</p>
+    </footer>
+</body>
+</html>
